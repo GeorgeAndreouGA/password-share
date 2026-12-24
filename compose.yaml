@@ -1,0 +1,56 @@
+name: password-share
+
+services:
+  app:
+    build: .
+    image: password-share:local
+    restart: unless-stopped
+
+    # Least privilege
+    user: "65532:65532"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true # Docker's default seccomp profile stays on
+
+    # Resource limits
+    cpus: "0.50"
+    mem_limit: 128m
+    memswap_limit: 128m # no swap, so secrets are not paged to disk
+    pids_limit: 64
+    ulimits:
+      nofile: { soft: 4096, hard: 4096 }
+      core: 0 # never write memory to a core dump
+
+    # Only the host's reverse proxy can reach the app
+    ports:
+      - "127.0.0.1:${HOST_PORT:-8080}:8080"
+    networks: [app]
+
+    environment:
+      BASE_PATH: ${BASE_PATH:-/}
+      APP_NAME: ${APP_NAME:-Sealed}
+      TRUST_PROXY: "true" # nginx sets X-Real-IP; safe because the port is local only
+      CREATE_PER_MINUTE: ${CREATE_PER_MINUTE:-10}
+      ACCESS_PER_MINUTE: ${ACCESS_PER_MINUTE:-30}
+      MAX_SECRETS: ${MAX_SECRETS:-5000}
+      GOMEMLIMIT: 100MiB
+
+    volumes:
+      - data:/data
+
+    stop_grace_period: 15s
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: "3"
+
+networks:
+  app:
+    driver_opts:
+      # No outbound NAT: the service has no reason to call anywhere.
+      com.docker.network.bridge.enable_ip_masquerade: "false"
+
+volumes:
+  data:

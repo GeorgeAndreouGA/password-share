@@ -1,0 +1,7 @@
+# Send only what the build needs, so local files and credentials never reach the daemon.
+*
+!go.mod
+!cmd
+!internal
+!web
+**/*_test.go

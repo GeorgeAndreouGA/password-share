@@ -1,0 +1,34 @@
+{{define "layout" -}}
+<!doctype html>
+<html lang="en" data-base="{{.Base}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="light dark">
+<title>{{template "title" .}}</title>
+<link rel="icon" type="image/svg+xml" href="{{.Base}}/static/mark.svg?v={{.Version}}">
+<link rel="preload" href="{{.Base}}/static/fonts/atkinson-hyperlegible-next-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{.Base}}/static/app.css?v={{.Version}}">
+<script type="module" src="{{.Base}}/static/{{template "script" .}}?v={{.Version}}"></script>
+</head>
+<body>
+<header class="masthead">
+  <div class="wrap">
+    <a class="brand" href="{{.Base}}/">
+      <img src="{{.Base}}/static/mark.svg?v={{.Version}}" alt="" width="30" height="30">
+      <span>{{.AppName}}</span>
+    </a>
+    {{template "nav" .}}
+  </div>
+</header>
+<main class="wrap">
+  <noscript><p class="notice">This page encrypts and decrypts in your browser, so it needs JavaScript turned on.</p></noscript>
+  {{template "main" .}}
+</main>
+<footer class="wrap">
+  <p>Encrypted in your browser with AES-256. The server never receives the key.</p>
+</footer>
+</body>
+</html>
+{{- end}}
