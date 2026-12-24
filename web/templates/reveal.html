@@ -1,0 +1,74 @@
+{{define "title"}}A secret for you | {{.AppName}}{{end}}
+{{define "script"}}reveal.js{{end}}
+{{define "nav"}}<a class="masthead-link" href="{{.Base}}/">Share a secret</a>{{end}}
+
+{{define "main"}}
+<div class="single">
+  <section id="view-loading" data-view>
+    <p class="hint" role="status">Checking the link…</p>
+  </section>
+
+  <section id="view-sealed" data-view hidden>
+    <h1 tabindex="-1">You have been sent a secret</h1>
+    <p class="lede">It can be opened once. Reveal it when you are ready to copy it somewhere safe.</p>
+    <div class="envelope tint" aria-hidden="true">
+      <div class="window"><span class="mono">••••••••••••••••</span></div>
+    </div>
+    <form id="reveal-form" method="post" novalidate autocomplete="off">
+      <div class="field" id="passphrase-field" hidden>
+        <label for="passphrase">Passphrase</label>
+        <div class="joined">
+          <input type="password" id="passphrase" maxlength="200" autocomplete="off" spellcheck="false" autocapitalize="off" autocorrect="off">
+          <button type="button" id="toggle-passphrase" class="button quiet" aria-pressed="false">Show</button>
+        </div>
+        <p class="hint">Ask the sender for it if you don't have it.</p>
+      </div>
+      <p id="reveal-error" class="error" role="alert" hidden></p>
+      <button type="submit" id="reveal" class="button">Reveal secret</button>
+      <p class="hint">Unopened, it is deleted on <span id="expires"></span>.</p>
+    </form>
+  </section>
+
+  <section id="view-opened" data-view hidden>
+    <h1 tabindex="-1">Your secret</h1>
+    <p class="lede">It has now been deleted from the server. Copy it before you close or reload this page.</p>
+    <div class="envelope tint opened">
+      <pre id="plaintext" class="window mono"></pre>
+    </div>
+    <button type="button" id="copy" class="button">Copy secret</button>
+  </section>
+
+  <section id="view-gone" data-view hidden>
+    <h1 tabindex="-1">This link no longer works</h1>
+    <p class="lede">The secret was already opened or deleted, or it expired.</p>
+    <p class="notice">If you expected to be the first to open it, tell the sender. They should change that password and send a new one.</p>
+  </section>
+
+  <section id="view-locked" data-view hidden>
+    <h1 tabindex="-1">The secret has been deleted</h1>
+    <p class="lede">The passphrase was entered wrongly too many times. Ask the sender for a new link.</p>
+  </section>
+
+  <section id="view-incomplete" data-view hidden>
+    <h1 tabindex="-1">Part of the link is missing</h1>
+    <p class="lede">A complete link has a long code after the # sign. Copy the whole link from the message you received and open it again.</p>
+  </section>
+
+  <section id="view-insecure" data-view hidden>
+    <h1 tabindex="-1">Secure connection needed</h1>
+    <p class="lede">Your browser can only decrypt over https. Change the address to start with https and try again.</p>
+  </section>
+
+  <section id="view-unreachable" data-view hidden>
+    <h1 tabindex="-1">The server did not answer</h1>
+    <p class="lede">The secret has not been opened. Check your connection and try again.</p>
+    <button type="button" class="button" data-retry>Try again</button>
+  </section>
+
+  <section id="view-busy" data-view hidden>
+    <h1 tabindex="-1">Too many requests</h1>
+    <p class="lede">Your network has made a lot of requests in a short time. The secret has not been opened. Wait a minute, then try again.</p>
+    <button type="button" class="button" data-retry>Try again</button>
+  </section>
+</div>
+{{end}}
