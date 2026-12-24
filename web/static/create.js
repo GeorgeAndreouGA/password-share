@@ -1,5 +1,5 @@
 import * as vault from "./crypto.js";
-import { $, api, base, copy, formatDate, show, toggleVisibility } from "./common.js";
+import { $, api, base, copy, formatTime, show, toggleVisibility } from "./common.js";
 
 const form = $("create-form");
 const secret = $("secret");
@@ -56,12 +56,11 @@ form.addEventListener("submit", async (event) => {
       linkHash: vault.toBase64(await vault.sha256(token)),
       accessHash: vault.toBase64(await vault.sha256(accessToken)),
       passphrase: passphrase.value !== "",
-      ttl: Number(form.querySelector('input[name="ttl"]:checked').value),
     });
 
     created = { id: result.id, token: vault.toBase64(token) };
     $("link").value = `${location.origin}${base}/s/${result.id}#${vault.toBase64Url(linkKey)}`;
-    $("expires").textContent = formatDate(result.expiresAt);
+    $("expires").textContent = formatTime(result.expiresAt);
     $("passphrase-note").hidden = passphrase.value === "";
     secret.value = "";
     passphrase.value = "";

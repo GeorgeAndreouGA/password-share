@@ -61,7 +61,7 @@ func validCreate() map[string]any {
 	l, a := sha256.Sum256(link), sha256.Sum256(access)
 	return map[string]any{
 		"ciphertext": []byte("sealed"), "iv": make([]byte, 12), "salt": make([]byte, 16),
-		"linkHash": l[:], "accessHash": a[:], "passphrase": false, "ttl": 3600,
+		"linkHash": l[:], "accessHash": a[:], "passphrase": false,
 	}
 }
 
@@ -100,6 +100,19 @@ func TestSecretLifecycle(t *testing.T) {
 				t.Error("secret id appears in the logs")
 			}
 		})
+	}
+}
+
+func TestSecretsLastOneHour(t *testing.T) {
+	h := newHandler(t, "", 100, io.Discard)
+	before := time.Now().Truncate(time.Second)
+	rec := do(h, "POST", "/api/secrets", validCreate())
+	var out struct{ ExpiresAt time.Time }
+	if err := json.Unmarshal(rec.Body.Bytes(), &out); err != nil {
+		t.Fatal(err)
+	}
+	if got := out.ExpiresAt.Sub(before); got < time.Hour || got > time.Hour+time.Minute {
+		t.Fatalf("expires after %v, want one hour", got)
 	}
 }
 
@@ -160,7 +173,7 @@ func TestRejectsBadInput(t *testing.T) {
 		want int
 	}{
 		{"short iv", with("iv", make([]byte, 8)), 400},
-		{"unlisted lifetime", with("ttl", 999999999), 400},
+		{"client-chosen lifetime", with("ttl", 86400), 400},
 		{"empty ciphertext", with("ciphertext", []byte{}), 400},
 		{"unknown field", with("plaintext", "oops"), 400},
 		{"not json", "{", 400},

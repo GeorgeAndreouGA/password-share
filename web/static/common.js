@@ -22,8 +22,9 @@ export async function api(path, body) {
   return data;
 }
 
-export const formatDate = (value) =>
-  new Date(value).toLocaleString("en-GB", { dateStyle: "long", timeStyle: "short" });
+// A link lasts an hour, so the time of day is enough.
+export const formatTime = (value) =>
+  new Date(value).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" });
 
 // Shows one of the page's sections and moves focus to its heading so screen
 // readers announce the change.

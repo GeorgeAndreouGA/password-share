@@ -78,7 +78,7 @@ p { margin: 0 0 1rem; }
 
 /* Forms */
 .field { margin: 0 0 1.5rem; padding: 0; border: 0; min-width: 0; }
-label, legend { display: block; padding: 0; margin-bottom: .4rem; font-weight: 600; font-size: 1rem; }
+label { display: block; padding: 0; margin-bottom: .4rem; font-weight: 600; font-size: 1rem; }
 .optional { font-weight: 400; color: var(--muted); }
 .hint { margin: .4rem 0 0; color: var(--muted); font-size: .875rem; }
 .hint.end { text-align: right; }
@@ -100,22 +100,6 @@ textarea { resize: vertical; min-height: 8rem; }
 .joined { display: flex; }
 .joined input { border-radius: 4px 0 0 4px; border-right: 0; min-width: 0; }
 .joined .button { border-radius: 0 4px 4px 0; }
-
-.segments { display: inline-flex; }
-.segments input { position: absolute; opacity: 0; pointer-events: none; }
-.segments label {
-  margin: 0;
-  padding: .55rem 1.15rem;
-  border: 1px solid var(--line-strong);
-  border-left-width: 0;
-  background: var(--surface);
-  font-weight: 400;
-  cursor: pointer;
-}
-.segments label:first-of-type { border-left-width: 1px; border-radius: 4px 0 0 4px; }
-.segments label:last-of-type { border-radius: 0 4px 4px 0; }
-.segments input:checked + label { background: var(--accent-wash); box-shadow: inset 0 -3px 0 var(--link); font-weight: 600; }
-.segments input:focus-visible + label { outline: 3px solid var(--link); outline-offset: 2px; z-index: 1; }
 
 .button {
   display: inline-block;
@@ -204,8 +188,6 @@ pre.window {
   .wrap { padding-inline: 1.15rem; }
   main { padding-block: 2rem 3rem; }
   h1 { font-size: 1.625rem; }
-  .segments { display: flex; }
-  .segments label { flex: 1; text-align: center; padding-inline: .5rem; }
   .envelope { padding: 1.5rem 1rem; }
   #submit, #reveal, #copy, .actions .button { width: 100%; }
 }
