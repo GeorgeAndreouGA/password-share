@@ -5,7 +5,7 @@ Self-hosted one-time secret links. Paste a password, get a link that opens once.
 ![Create page](docs/screenshots/1-create.png)
 
 - The browser encrypts with AES-256-GCM. The key is the part of the link after `#`, which is never sent to the server.
-- A secret is deleted the moment it is revealed, or after 1 hour, 1 day or 7 days.
+- A secret is deleted the moment it is revealed, or after one hour if nobody opens it.
 - Opening the link does not use it up. The recipient has to press **Reveal secret**, so chat and email link previews are harmless.
 - Optional passphrase, destroyed after 5 wrong attempts.
 - The sender can delete a link that has not been opened.

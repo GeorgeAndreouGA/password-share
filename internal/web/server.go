@@ -31,8 +31,8 @@ const (
 	tokenBytes = 32
 )
 
-// Lifetimes a sender can choose, in seconds.
-var lifetimes = map[int]bool{3600: true, 86400: true, 604800: true}
+// How long an unopened secret is kept. The server decides; clients cannot.
+const lifetime = time.Hour
 
 // Options configures the handler.
 type Options struct {
@@ -239,7 +239,6 @@ type createRequest struct {
 	LinkHash   []byte `json:"linkHash"`
 	AccessHash []byte `json:"accessHash"`
 	Passphrase bool   `json:"passphrase"`
-	TTL        int    `json:"ttl"`
 }
 
 type tokenRequest struct {
@@ -257,11 +256,11 @@ func (s *server) createSecret(w http.ResponseWriter, r *http.Request) {
 		writeError(w, http.StatusRequestEntityTooLarge, "too_large")
 		return
 	case len(req.Ciphertext) == 0, len(req.IV) != ivBytes, len(req.Salt) != saltBytes,
-		len(req.LinkHash) != sha256.Size, len(req.AccessHash) != sha256.Size, !lifetimes[req.TTL]:
+		len(req.LinkHash) != sha256.Size, len(req.AccessHash) != sha256.Size:
 		writeError(w, http.StatusBadRequest, "bad_request")
 		return
 	}
-	expires := time.Now().UTC().Add(time.Duration(req.TTL) * time.Second).Truncate(time.Second)
+	expires := time.Now().UTC().Add(lifetime).Truncate(time.Second)
 	id, err := s.Store.Create(store.Secret{
 		Ciphertext: req.Ciphertext, IV: req.IV, Salt: req.Salt,
 		LinkHash: req.LinkHash, AccessHash: req.AccessHash,
@@ -271,7 +270,7 @@ func (s *server) createSecret(w http.ResponseWriter, r *http.Request) {
 		s.fail(w, r, err)
 		return
 	}
-	s.Logger.Info("secret created", "ttl", req.TTL, "passphrase", req.Passphrase)
+	s.Logger.Info("secret created", "passphrase", req.Passphrase)
 	writeJSON(w, http.StatusCreated, map[string]any{"id": id, "expiresAt": expires})
 }
 

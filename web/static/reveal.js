@@ -1,5 +1,5 @@
 import * as vault from "./crypto.js";
-import { $, api, copy, formatDate, show, toggleVisibility } from "./common.js";
+import { $, api, copy, formatTime, show, toggleVisibility } from "./common.js";
 
 const id = location.pathname.split("/").pop();
 const passphrase = $("passphrase");
@@ -34,7 +34,7 @@ async function open() {
     if (err.status === 404) return show("view-gone");
     return show(err.status === 429 ? "view-busy" : "view-unreachable");
   }
-  $("expires").textContent = formatDate(details.expiresAt);
+  $("expires").textContent = formatTime(details.expiresAt);
   $("passphrase-field").hidden = !details.passphrase;
   show("view-sealed");
 }
