@@ -32,8 +32,9 @@ The server stores ciphertext, IV, salt, `SHA-256(linkToken)`, `SHA-256(accessTok
 
 ## Interface
 
-The visual idea is the security tint printed inside envelopes so the contents cannot be read through the paper. It marks whatever is sealed and nothing else.
+The layout follows Bitwarden Send, chosen from mockups of several sharing products. It uses the product's own name and icons, not Bitwarden's.
 
-- Colour: ink blue `#1e3d94`, paper `#f5f6f8`, ink `#151922`, red only for destructive actions and errors. Light and dark follow the system.
-- Type: Atkinson Hyperlegible Next, with its Mono cut for secrets.
-- Layout: left-aligned form with a short three-step explanation beside it. The recipient page is a single centred column with one action.
+- Sender: an app shell with a navy sidebar, grouped cards and an action bar pinned to the bottom. On phones the sidebar becomes a top bar and the action bar follows the form.
+- Recipient: a single centred card with one action.
+- Colour: navy `#162455`, action blue `#175ddc`, red only for destructive actions and errors. Light only.
+- Type: Inter, with IBM Plex Mono for secrets and links. Both are self-hosted.

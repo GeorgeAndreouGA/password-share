@@ -36,7 +36,7 @@ const heading = (page, name) => page.getByRole("heading", { level: 1, name }).wa
 async function createLink(secret, passphrase = "") {
   const page = await newPage();
   await page.goto(BASE_URL);
-  await page.getByLabel("Secret", { exact: true }).fill(secret);
+  await page.getByLabel("Text to share").fill(secret);
   if (passphrase) await page.locator("#passphrase").fill(passphrase);
   await page.getByRole("button", { name: "Create link" }).click();
   await heading(page, "Your link is ready");
@@ -60,7 +60,7 @@ test("a secret can be read exactly once", async () => {
   assert.match(key, /^[A-Za-z0-9_-]{43}$/);
 
   // A preview bot or an accidental visit must not consume it.
-  await heading(await visit(link), "You have been sent a secret");
+  await heading(await visit(link), "View secret");
 
   const recipient = await visit(link);
   await reveal(recipient);

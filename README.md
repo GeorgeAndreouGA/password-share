@@ -4,6 +4,8 @@ Self-hosted one-time secret links. Paste a password, get a link that opens once.
 
 ![Create page](docs/screenshots/1-create.png)
 
+![What the recipient sees](docs/screenshots/3-recipient.png)
+
 - The browser encrypts with AES-256-GCM. The key is the part of the link after `#`, which is never sent to the server.
 - A secret is deleted the moment it is revealed, or after one hour if nobody opens it.
 - Opening the link does not use it up. The recipient has to press **Reveal secret**, so chat and email link previews are harmless.
@@ -82,4 +84,4 @@ BASE_URL=http://localhost:8080/ CREATE_PER_MINUTE=1000 npm test
 
 For repeated browser test runs, start the server with higher `CREATE_PER_MINUTE` and `ACCESS_PER_MINUTE`.
 
-Fonts are [Atkinson Hyperlegible Next and Mono](web/static/fonts/OFL.txt), chosen because `0 O`, `1 l I` cannot be confused in a password.
+Fonts are [Inter and IBM Plex Mono](web/static/fonts/OFL.txt), self-hosted. Secrets are shown in the monospace so `0 O` and `1 l I` cannot be confused.
