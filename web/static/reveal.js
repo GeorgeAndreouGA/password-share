@@ -4,6 +4,7 @@ import { $, api, copy, formatTime, show, toggleVisibility } from "./common.js";
 const id = location.pathname.split("/").pop();
 const passphrase = $("passphrase");
 const button = $("reveal");
+const label = button.querySelector("span"); // the button also holds an icon
 const error = $("reveal-error");
 
 let linkKey;
@@ -48,7 +49,7 @@ $("reveal-form").addEventListener("submit", async (event) => {
     return;
   }
   button.disabled = true;
-  button.textContent = "Opening…";
+  label.textContent = "Opening…";
   try {
     const salt = vault.fromBase64(details.salt);
     const { encryptionKey, accessToken } = await vault.deriveKeys(linkKey, salt, passphrase.value);
@@ -76,7 +77,7 @@ $("reveal-form").addEventListener("submit", async (event) => {
     }
   } finally {
     button.disabled = false;
-    button.textContent = "Reveal secret";
+    label.textContent = "Reveal secret";
   }
 });
 
